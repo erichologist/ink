@@ -289,6 +289,30 @@ export class LiveClient {
     }
   }
 
+  async sendText(text: string) {
+    if (this.session) {
+        const session = await this.session;
+        session.send({
+            clientContent: {
+                turns: [{ role: "user", parts: [{ text }] }],
+                turnComplete: true
+            }
+        });
+    } else {
+        // If not connected, connect first
+        await this.connect();
+        setTimeout(async () => {
+            const session = await this.session;
+            session.send({
+                clientContent: {
+                    turns: [{ role: "user", parts: [{ text }] }],
+                    turnComplete: true
+                }
+            });
+        }, 500); // Give it a short pause to connect before sending
+    }
+  }
+
   createPcmBlob(data: Float32Array) {
     const l = data.length;
     const int16 = new Int16Array(l);

@@ -45,8 +45,8 @@ interface RangeProps {
 const Range: React.FC<RangeProps> = ({ label, value, min, max, step, onChange, gradient }) => (
   <div className="flex flex-col gap-1 w-full">
     <div className="flex justify-between">
-      <label className="text-[10px] uppercase font-bold text-gray-500">{label}</label>
-      <span className="text-[10px] text-gray-400">{value.toFixed(1)}</span>
+      <label className="text-[10px] uppercase font-bold text-gray-400">{label}</label>
+      <span className="text-[10px] text-gray-500">{value.toFixed(1)}</span>
     </div>
     <input
       type="range"
@@ -55,7 +55,7 @@ const Range: React.FC<RangeProps> = ({ label, value, min, max, step, onChange, g
       step={step}
       value={value}
       onChange={(e) => onChange(parseFloat(e.target.value))}
-      className={`w-full h-1.5 rounded-lg appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-400/50 touch-none slider-thumb-fix ${gradient ? '' : 'bg-gray-200'}`}
+      className={`w-full h-1.5 rounded-lg appearance-none cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500/50 touch-none slider-thumb-fix ${gradient ? '' : 'bg-gray-700'}`}
       style={gradient ? { background: gradient } : {}}
     />
   </div>
@@ -74,8 +74,8 @@ const TabButton: React.FC<TabButtonProps> = ({ id, activeTab, setActiveTab, icon
     onClick={() => setActiveTab(id)}
     className={`flex-1 flex flex-col items-center justify-center py-3 text-[10px] font-bold uppercase tracking-wide transition-all ${
       activeTab === id 
-        ? 'text-blue-600 bg-white border-b-2 border-blue-600 shadow-sm' 
-        : 'text-gray-500 hover:bg-gray-50'
+        ? 'text-blue-400 bg-gray-800 border-b-2 border-blue-500 shadow-sm' 
+        : 'text-gray-400 hover:bg-gray-800/80'
     }`}
   >
     <Icon size={18} className="mb-1" />
@@ -170,25 +170,25 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
           height: 16px;
           width: 16px;
           border-radius: 50%;
-          background: #ffffff;
-          border: 1px solid #d1d5db;
-          box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+          background: #d1d5db;
+          border: 1px solid #4b5563;
+          box-shadow: 0 1px 2px rgba(0,0,0,0.3);
           margin-top: -1px; /* Centered visually */
         }
         .slider-thumb-fix::-moz-range-thumb {
           height: 16px;
           width: 16px;
           border-radius: 50%;
-          background: #ffffff;
-          border: 1px solid #d1d5db;
-          box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+          background: #d1d5db;
+          border: 1px solid #4b5563;
+          box-shadow: 0 1px 2px rgba(0,0,0,0.3);
           border: none;
         }
       `}</style>
 
       {/* Main Panel */}
       <div 
-          className={`fixed w-[calc(100%-2rem)] max-w-[400px] bg-white/95 backdrop-blur-md rounded-2xl shadow-2xl border border-white/20 overflow-hidden flex flex-col z-40 transition-all duration-300 ease-in-out safe-area-bottom touch-auto
+          className={`fixed w-[calc(100%-2rem)] max-w-[400px] bg-gray-900/95 backdrop-blur-md rounded-2xl shadow-2xl border border-gray-700/50 overflow-hidden flex flex-col z-40 transition-all duration-300 ease-in-out safe-area-bottom touch-auto
             bottom-4 left-1/2 transform -translate-x-1/2
             lg:static lg:w-[400px] lg:transform-none lg:mx-0 lg:left-auto lg:right-auto lg:top-auto lg:bottom-auto
             ${isMinimized 
@@ -197,7 +197,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
             }`}
       >
         {/* Tabs */}
-        <div className="relative flex border-b border-gray-100 bg-gray-50/50 pr-10">
+        <div className="relative flex border-b border-gray-800 bg-gray-800/50 pr-10">
           <TabButton id="paint" activeTab={activeTab} setActiveTab={setActiveTab} icon={Paintbrush} label="Paint" />
           <TabButton id="brushes" activeTab={activeTab} setActiveTab={setActiveTab} icon={Droplets} label="Brushes" />
           <TabButton id="physics" activeTab={activeTab} setActiveTab={setActiveTab} icon={Sliders} label="Physics" />
@@ -210,7 +210,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
           {/* Minimize Button */}
           <button
             onClick={() => setIsMinimized(true)}
-            className="absolute top-0 right-0 h-full w-10 flex items-center justify-center text-gray-400 hover:text-gray-600 hover:bg-gray-100/50 transition-colors border-l border-gray-100"
+            className="absolute top-0 right-0 h-full w-10 flex items-center justify-center text-gray-400 hover:text-gray-200 hover:bg-gray-700/50 transition-colors border-l border-gray-800"
             aria-label="Minimize Settings"
           >
             <ChevronDown size={20} />
@@ -226,7 +226,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
                 <Range label="Water" value={params.waterAmount} min={0} max={100} step={1} onChange={(v: number) => updateParams({ waterAmount: v })} />
                 <Range label="Ink" value={params.inkAmount} min={0} max={100} step={1} onChange={(v: number) => updateParams({ inkAmount: v })} />
               </div>
-              <div className="h-px bg-gray-100 w-full" />
+              <div className="h-px bg-gray-800 w-full" />
               <div className="space-y-3">
                 {/* Hue Slider */}
                 <Range 
@@ -250,7 +250,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
                 </div>
               </div>
               <div className="flex justify-end mt-2">
-                  <div className="w-8 h-8 rounded-full shadow-inner border-2 border-white ring-1 ring-gray-200" style={{ backgroundColor: hsvToRgbString(params.color.h, params.color.s, params.color.b) }}></div>
+                  <div className="w-8 h-8 rounded-full shadow-inner border-2 border-gray-800 ring-1 ring-gray-700" style={{ backgroundColor: hsvToRgbString(params.color.h, params.color.s, params.color.b) }}></div>
               </div>
             </div>
           )}
@@ -258,10 +258,10 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
           {activeTab === 'brushes' && (
             <div className="grid grid-cols-5 gap-2">
               {[
-                { id: BrushType.ROUND, label: 'Round', style: 'w-5 h-5 rounded-full bg-gradient-to-br from-gray-700 to-black' },
-                { id: BrushType.FLAT, label: 'Flat', style: 'w-4 h-1 bg-black rotate-[-45deg] rounded-sm' },
-                { id: BrushType.SUMI, label: 'Sumi', style: 'w-2 h-2 rounded-full border border-black/50 bg-black/20' },
-                { id: BrushType.SPRAY, label: 'Spray', style: 'w-4 h-4 rounded-full border-2 border-dotted border-gray-600' },
+                { id: BrushType.ROUND, label: 'Round', style: 'w-5 h-5 rounded-full bg-gradient-to-br from-gray-500 to-gray-200' },
+                { id: BrushType.FLAT, label: 'Flat', style: 'w-4 h-1 bg-gray-300 rotate-[-45deg] rounded-sm' },
+                { id: BrushType.SUMI, label: 'Sumi', style: 'w-2 h-2 rounded-full border border-gray-500/50 bg-gray-400/20' },
+                { id: BrushType.SPRAY, label: 'Spray', style: 'w-4 h-4 rounded-full border-2 border-dotted border-gray-400' },
                 { id: BrushType.WATER, label: 'Water', style: 'w-3 h-3 rounded-full border-2 border-blue-400 rotate-[-45deg] rounded-br-none' },
               ].map((brush) => (
                 <button
@@ -269,8 +269,8 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
                   onClick={() => updateParams({ brushType: brush.id })}
                   className={`flex-col items-center justify-center p-2 rounded-xl border transition-all flex ${
                     params.brushType === brush.id 
-                      ? 'border-blue-500 bg-blue-50 text-blue-700 shadow-sm' 
-                      : 'border-gray-200 bg-white hover:bg-gray-50 text-gray-600'
+                      ? 'border-blue-500 bg-blue-900/40 text-blue-300 shadow-sm' 
+                      : 'border-gray-700 bg-gray-800 hover:bg-gray-700 text-gray-300'
                   }`}
                 >
                   <div className="h-8 w-8 flex items-center justify-center mb-1">
@@ -296,14 +296,14 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
           {activeTab === 'paper' && (
             <div className="space-y-4">
               <div className="flex flex-col gap-1">
-                  <label className="text-[10px] uppercase font-bold text-gray-500">Paper Type</label>
-                  <div className="flex bg-gray-100 p-1 rounded-lg">
+                  <label className="text-[10px] uppercase font-bold text-gray-400">Paper Type</label>
+                  <div className="flex bg-gray-800 p-1 rounded-lg">
                       {Object.values(PaperType).map((type) => (
                           <button
                               key={type}
                               onClick={() => { updatePaper({ type }); setTimeout(onRegenPaper, 10); }}
                               className={`flex-1 py-1.5 text-[10px] uppercase font-bold rounded-md transition-all ${
-                                  paperParams.type === type ? 'bg-white text-blue-600 shadow-sm' : 'text-gray-500 hover:text-gray-700'
+                                  paperParams.type === type ? 'bg-gray-700 text-blue-400 shadow-sm' : 'text-gray-500 hover:text-gray-300'
                               }`}
                           >
                               {type}
@@ -313,18 +313,18 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
               </div>
 
               <div className="flex flex-col gap-1">
-                  <label className="text-[10px] uppercase font-bold text-gray-500 flex items-center gap-1">
+                  <label className="text-[10px] uppercase font-bold text-gray-400 flex items-center gap-1">
                       <Monitor size={10} /> Resolution (Grid Size)
                   </label>
-                  <div className="flex bg-gray-100 p-1 rounded-lg">
+                  <div className="flex bg-gray-800 p-1 rounded-lg">
                       {[256, 512, 1024].map((res) => (
                           <button
                               key={res}
                               onClick={() => updatePaper({ resolution: res as any })}
                               className={`flex-1 py-1.5 text-[10px] uppercase font-bold rounded-md transition-all ${
                                   paperParams.resolution === res 
-                                      ? res === 1024 ? 'bg-red-50 text-red-600 shadow-sm' : 'bg-white text-blue-600 shadow-sm' 
-                                      : 'text-gray-500 hover:text-gray-700'
+                                      ? res === 1024 ? 'bg-red-900/40 text-red-400 shadow-sm' : 'bg-gray-700 text-blue-400 shadow-sm' 
+                                      : 'text-gray-500 hover:text-gray-300'
                               }`}
                           >
                               {res === 256 ? 'Low (256)' : res === 512 ? 'Med (512)' : 'High (1024)'}
@@ -332,7 +332,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
                       ))}
                   </div>
                   {paperParams.resolution === 1024 && (
-                      <div className="text-[9px] text-red-500 font-medium text-center bg-red-50 py-1 rounded">
+                      <div className="text-[9px] text-red-400 font-medium text-center bg-red-900/20 py-1 rounded">
                           High resolution may be slow on mobile devices.
                       </div>
                   )}
@@ -345,7 +345,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
               
               <button 
                   onClick={onRegenPaper}
-                  className="w-full mt-2 bg-gray-800 text-white py-2 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-gray-900 transition-colors"
+                  className="w-full mt-2 bg-gray-700 text-gray-100 py-2 rounded-lg text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-gray-600 transition-colors"
               >
                   <RefreshCw size={14} /> Regenerate Paper
               </button>
@@ -453,13 +453,13 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
 
           {/* Global Footer Actions */}
           {activeTab !== 'studio' && activeTab !== 'debug' && (
-            <div className="mt-4 pt-4 border-t border-gray-100 flex gap-2">
+            <div className="mt-4 pt-4 border-t border-gray-800 flex gap-2">
                 <div className="flex gap-1 mr-1">
                    <button
                         onClick={onUndo}
                         disabled={!canUndo}
-                        className={`w-10 h-full border border-gray-200 rounded-lg flex items-center justify-center transition-all ${
-                            canUndo ? 'bg-white text-gray-700 hover:bg-gray-50' : 'bg-gray-50 text-gray-300'
+                        className={`w-10 h-full border border-gray-700 rounded-lg flex items-center justify-center transition-all ${
+                            canUndo ? 'bg-gray-800 text-gray-200 hover:bg-gray-700' : 'bg-gray-800 text-gray-600'
                         }`}
                         title="Undo (Ctrl+Z)"
                    >
@@ -468,8 +468,8 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
                    <button
                         onClick={onRedo}
                         disabled={!canRedo}
-                        className={`w-10 h-full border border-gray-200 rounded-lg flex items-center justify-center transition-all ${
-                            canRedo ? 'bg-white text-gray-700 hover:bg-gray-50' : 'bg-gray-50 text-gray-300'
+                        className={`w-10 h-full border border-gray-700 rounded-lg flex items-center justify-center transition-all ${
+                            canRedo ? 'bg-gray-800 text-gray-200 hover:bg-gray-700' : 'bg-gray-800 text-gray-600'
                         }`}
                         title="Redo (Ctrl+Y)"
                    >
@@ -477,7 +477,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
                    </button>
                    <button 
                         onClick={onSaveImage}
-                        className="w-10 h-full border border-gray-200 rounded-lg flex items-center justify-center bg-white text-gray-700 hover:bg-gray-50 transition-all"
+                        className="w-10 h-full border border-gray-700 rounded-lg flex items-center justify-center bg-gray-800 text-gray-200 hover:bg-gray-700 transition-all"
                         title="Save Image"
                     >
                         <ImageIcon size={16} />
@@ -487,7 +487,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
                 <div className="flex-1 flex gap-2">
                     <button 
                         onClick={onClear}
-                        className="flex-1 bg-white border border-gray-200 text-gray-700 py-2 rounded-lg text-xs font-bold uppercase flex items-center justify-center gap-2 hover:bg-red-50 hover:text-red-600 hover:border-red-200 transition-all"
+                        className="flex-1 bg-gray-800 border border-gray-700 text-gray-200 py-2 rounded-lg text-xs font-bold uppercase flex items-center justify-center gap-2 hover:bg-red-900/40 hover:text-red-400 hover:border-red-900 transition-all"
                     >
                         <Trash2 size={14} /> Clear
                     </button>
@@ -496,7 +496,7 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
                         className={`flex-1 border py-2 rounded-lg text-xs font-bold uppercase flex items-center justify-center gap-2 transition-all ${
                             viewMode === 'fibers' 
                                 ? 'bg-blue-600 text-white border-blue-600' 
-                                : 'bg-white border-gray-200 text-gray-700 hover:bg-gray-50'
+                                : 'bg-gray-800 border-gray-700 text-gray-200 hover:bg-gray-700'
                         }`}
                     >
                         <Eye size={14} /> {viewMode === 'fibers' ? 'Show Ink' : 'Show Paper'}
@@ -507,26 +507,26 @@ export const ControlPanel: React.FC<ControlPanelProps> = ({
         </div>
 
         {/* Attribution Footer */}
-        <div className="py-2 border-t border-gray-100 bg-gray-50/50 text-center">
-           <div className="text-[10px] text-gray-400 font-medium tracking-wide flex items-center justify-center gap-1">
-              <span>made by <a href="http://x.com/pitaru" target="_blank" rel="noopener noreferrer" className="hover:text-gray-600 transition-colors">@pitaru</a> with Gemini</span>
-              <span className="text-gray-300">|</span>
-              <button onClick={() => setShowTerms(true)} className="hover:text-gray-600 transition-colors underline decoration-dotted">terms</button>
+        <div className="py-2 border-t border-gray-800 bg-gray-800/50 text-center">
+           <div className="text-[10px] text-gray-500 font-medium tracking-wide flex items-center justify-center gap-1">
+              <span>made by <a href="http://x.com/pitaru" target="_blank" rel="noopener noreferrer" className="hover:text-gray-300 transition-colors">@pitaru</a> with Gemini</span>
+              <span className="text-gray-700">|</span>
+              <button onClick={() => setShowTerms(true)} className="hover:text-gray-300 transition-colors underline decoration-dotted">terms</button>
            </div>
         </div>
       </div>
 
       {/* Terms Modal */}
       {showTerms && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/50 backdrop-blur-sm p-4 animate-in fade-in duration-200" onClick={() => setShowTerms(false)}>
-          <div className="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl scale-100 animate-in zoom-in-95 duration-200" onClick={e => e.stopPropagation()}>
-            <h3 className="text-sm font-bold uppercase text-gray-900 mb-3">Terms & Privacy</h3>
-            <p className="text-xs text-gray-600 leading-relaxed mb-6">
-              Recordings of your interactions with the Live API and content you share with it are processed per the <a href="https://www.google.com/url?sa=j&url=https%3A%2F%2Fai.google.dev%2Fgemini-api%2Fterms&uct=1762338821&usg=bGEVPh4cb4h_7jh8rfAWr8Ufmqk.&opi=73833047&source=chat" target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline font-medium">Gemini API Additional Terms</a>. Respect others’ privacy and ask permission before recording or including them in a Live chat.
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in duration-200" onClick={() => setShowTerms(false)}>
+          <div className="bg-gray-900 border border-gray-800 rounded-2xl max-w-sm w-full p-6 shadow-2xl scale-100 animate-in zoom-in-95 duration-200" onClick={e => e.stopPropagation()}>
+            <h3 className="text-sm font-bold uppercase text-gray-100 mb-3">Terms & Privacy</h3>
+            <p className="text-xs text-gray-400 leading-relaxed mb-6">
+              Recordings of your interactions with the Live API and content you share with it are processed per the <a href="https://www.google.com/url?sa=j&url=https%3A%2F%2Fai.google.dev%2Fgemini-api%2Fterms&uct=1762338821&usg=bGEVPh4cb4h_7jh8rfAWr8Ufmqk.&opi=73833047&source=chat" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:underline font-medium">Gemini API Additional Terms</a>. Respect others’ privacy and ask permission before recording or including them in a Live chat.
             </p>
             <button 
               onClick={() => setShowTerms(false)}
-              className="w-full bg-gray-100 hover:bg-gray-200 text-gray-800 py-3 rounded-xl text-xs font-bold uppercase tracking-wide transition-colors"
+              className="w-full bg-gray-800 hover:bg-gray-700 text-gray-200 py-3 rounded-xl text-xs font-bold uppercase tracking-wide transition-colors"
             >
               Close
             </button>

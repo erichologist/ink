@@ -78,7 +78,7 @@ export const SettingsPill: React.FC<SettingsPillProps> = ({ onClick, isHidden, a
   return (
     <button
       onClick={onClick}
-      className={`absolute z-40 bg-white/90 backdrop-blur-md shadow-lg border border-white/20 text-gray-700 rounded-full flex items-center justify-center transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-95
+      className={`absolute z-40 bg-gray-900/90 backdrop-blur-md shadow-lg border border-gray-700/50 text-gray-200 rounded-full flex items-center justify-center transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-95
         ${className}
         ${isHidden ? 'opacity-0 translate-y-10 pointer-events-none' : 'opacity-100 translate-y-0 pointer-events-auto'} 
         ${aiOperation ? 'w-[280px] px-4 h-12' : 'w-[140px] px-6 h-12 hover:scale-105'}`}
@@ -95,12 +95,12 @@ export const SettingsPill: React.FC<SettingsPillProps> = ({ onClick, isHidden, a
               key={`${aiOperation.label}-${aiOperation.value}`}
               className="w-full flex items-center gap-3 animate-in fade-in zoom-in-95 duration-300"
           >
-              <div className="text-blue-500 bg-blue-50 p-1.5 rounded-full flex-shrink-0">
+              <div className="text-blue-400 bg-blue-900/40 p-1.5 rounded-full flex-shrink-0">
                   {getIcon(aiOperation.icon)}
               </div>
               
               <div className="flex-1 flex flex-col justify-center gap-0.5 min-w-0">
-                  <span className={`text-[10px] uppercase font-bold text-gray-500 tracking-wide leading-none ${aiOperation.type === 'action' ? 'text-xs text-gray-800' : ''}`}>
+                  <span className={`text-[10px] uppercase font-bold text-gray-400 tracking-wide leading-none ${aiOperation.type === 'action' ? 'text-xs text-gray-200' : ''}`}>
                       {aiOperation.label}
                   </span>
                   
@@ -113,7 +113,7 @@ export const SettingsPill: React.FC<SettingsPillProps> = ({ onClick, isHidden, a
                   )}
 
                   {aiOperation.type === 'color' && typeof aiOperation.value === 'string' && (
-                      <div className="w-full h-2 rounded-full bg-gray-100 overflow-hidden border border-gray-200">
+                      <div className="w-full h-2 rounded-full bg-gray-800 overflow-hidden border border-gray-700">
                            <div 
                               className="h-full w-full transition-colors duration-500" 
                               style={{ backgroundColor: aiOperation.value }}

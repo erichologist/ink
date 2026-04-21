@@ -31,6 +31,7 @@ const App: React.FC = () => {
   // -- State --
   const [params, setParams] = useState<SimulationParams>(DEFAULT_SETTINGS.simulation);
   const [isSettingsMinimized, setIsSettingsMinimized] = useState(false);
+  const [showInstructions, setShowInstructions] = useState(true);
 
   const [paperParams, setPaperParams] = useState<PaperParams>(DEFAULT_SETTINGS.paper);
 
@@ -530,7 +531,7 @@ export const DEFAULT_SETTINGS: { simulation: SimulationParams, paper: PaperParam
   const startStroke = (e: React.MouseEvent | React.TouchEvent) => {
     if (recordingState === 'playing') return;
     saveSnapshot();
-
+    setShowInstructions(false);
     isMouseDown.current = true;
     const pos = getSimPos(e);
     lastPos.current = pos;
@@ -681,6 +682,7 @@ export const DEFAULT_SETTINGS: { simulation: SimulationParams, paper: PaperParam
   };
 
   const toggleLive = () => {
+    setShowInstructions(false);
     if (liveState.isConnected) {
         liveClientRef.current?.disconnect();
     } else {
@@ -694,13 +696,13 @@ export const DEFAULT_SETTINGS: { simulation: SimulationParams, paper: PaperParam
   return (
     <div 
         ref={containerRef}
-        className="w-full h-screen bg-gray-200 relative overflow-hidden select-none touch-none flex flex-col items-center justify-center"
+        className="w-full h-screen bg-gray-900 relative overflow-hidden select-none touch-none flex flex-col items-center justify-center"
     >
         {loading && (
-            <div className="absolute inset-0 flex items-center justify-center bg-white/90 z-50 backdrop-blur-sm">
+            <div className="absolute inset-0 flex items-center justify-center bg-gray-900/90 z-50 backdrop-blur-sm">
                 <div className="flex flex-col items-center gap-3">
-                    <div className="w-8 h-8 border-4 border-gray-300 border-t-blue-500 rounded-full animate-spin"></div>
-                    <div className="text-sm font-bold tracking-widest text-gray-500 uppercase">
+                    <div className="w-8 h-8 border-4 border-gray-700 border-t-blue-500 rounded-full animate-spin"></div>
+                    <div className="text-sm font-bold tracking-widest text-gray-400 uppercase">
                         Generating {paperParams.resolution}x{paperParams.resolution} Matrix...
                     </div>
                 </div>
@@ -716,7 +718,7 @@ export const DEFAULT_SETTINGS: { simulation: SimulationParams, paper: PaperParam
             {/* Canvas Column */}
             <div className="flex flex-col items-center">
                 {/* Canvas Wrapper - Contains Floating Controls */}
-                <div className="relative shadow-2xl bg-white cursor-crosshair touch-none flex items-center justify-center max-w-[95vw] max-h-[80vh] lg:max-h-[85vh] aspect-square rounded-sm">
+                <div className="relative shadow-[0_0_40px_rgba(0,0,0,0.5)] cursor-crosshair touch-none flex items-center justify-center max-w-[95vw] max-h-[80vh] lg:max-h-[85vh] aspect-square rounded-sm overflow-hidden bg-gray-800">
                     {!loading && (
                         <canvas
                             ref={canvasRef}
@@ -734,10 +736,27 @@ export const DEFAULT_SETTINGS: { simulation: SimulationParams, paper: PaperParam
                         />
                     )}
                     
+                    {/* Instructions Overlay */}
+                    {showInstructions && !loading && (
+                        <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
+                            <div className="bg-gray-900/80 backdrop-blur-md border border-gray-700 p-6 rounded-2xl shadow-xl flex flex-col items-center text-center max-w-xs animate-in fade-in zoom-in duration-500">
+                                <h2 className="text-gray-100 font-bold mb-2">Welcome to Gemini Ink Studio</h2>
+                                <p className="text-sm text-gray-300 mb-4">
+                                    Click and drag to paint with simulated fluid physics.
+                                </p>
+                                <p className="text-xs text-gray-400">
+                                    Start the AI or use the keyboard button to type instructions. Ask it to "change to a green spray brush" or "draw a pencil sketch of a dog".
+                                </p>
+                            </div>
+                        </div>
+                    )}
+                    
                     {/* Voice Status - Top Center of Canvas */}
                     <VoiceStatus 
                         liveState={liveState} 
                         toggleLive={toggleLive} 
+                        onSendText={(text) => liveClientRef.current?.sendText(text)}
+                        onTypingStart={() => setShowInstructions(false)}
                     />
 
                     {/* Settings Toggle Pill - Bottom Center of Canvas */}
